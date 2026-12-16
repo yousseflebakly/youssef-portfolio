@@ -1,10 +1,29 @@
-
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 
 const projects = [
   {
     number: "01",
+    name: "PizzaCraft",
+    category: "Full-Stack Pizza Delivery Application",
+    description:
+      "A full-stack pizza delivery application built for the Oasis Infobyte Web Development & Designing Internship (Level 3). Features secure authentication, email verification, a custom pizza builder, cart and checkout, simulated payments, live order tracking, and an admin dashboard with inventory management and automated low-stock email alerts.",
+    technologies: [
+      { name: "React", color: "bg-cyan-400" },
+      { name: "TypeScript", color: "bg-blue-400" },
+      { name: "Node.js", color: "bg-green-400" },
+      { name: "Express.js", color: "bg-slate-400" },
+      { name: "MongoDB", color: "bg-emerald-400" },
+      { name: "JWT", color: "bg-pink-400" },
+    ],
+    github: "https://github.com/yousseflebakly/OIBSIP/tree/main/WebDev-L3-PizzaDelivery",
+    image: "/projects/pizzacraft.png",
+    imageAlt: "PizzaCraft customer homepage and pizza menu",
+    status: "Internship Project",
+    border: "hover:border-orange-400/50",
+  },
+  {
+    number: "02",
     name: "Nexus Graph Explorer",
     category: "3D Graph Visualization",
     description:
@@ -24,7 +43,7 @@ const projects = [
     border: "hover:border-blue-400/50",
   },
   {
-    number: "02",
+    number: "03",
     name: "Just Food",
     category: "Full-Stack Web Application",
     description:
@@ -83,8 +102,8 @@ export default function Projects() {
 
           <Reveal delay={0.4} duration={1.4}>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-400">
-              A showcase of my personal projects, combining modern
-              front-end development with interactive experiences.
+              A showcase of my personal and internship projects, combining modern
+              front-end development with full-stack applications and interactive experiences.
             </p>
           </Reveal>
         </div>
@@ -97,7 +116,7 @@ export default function Projects() {
               delay={index * 0.2}
               duration={1.5}
               distance={80}
-              className="h-full"
+              className={`h-full ${index === 0 ? "lg:col-span-2" : ""}`} 
             >
               <article
                 className={`group flex h-full flex-col overflow-hidden rounded-[22px] border border-blue-400/25 bg-gradient-to-br from-[#101a2e] via-[#101827] to-[#0c1221] shadow-xl shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-blue-900/20 ${project.border}`}
@@ -122,7 +141,7 @@ export default function Projects() {
                         alt={project.imageAlt}
                         width={1200}
                         height={750}
-                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        sizes={index === 0 ? "(max-width: 1280px) 100vw, 1232px" : "(max-width: 1024px) 100vw, 50vw"}
                         className="block h-auto w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                     </a>
